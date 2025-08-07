@@ -18,26 +18,26 @@ These are the tasks to be completed for the spec detailed in @.agent-os/specs/20
   - Set up database migrations and seeding scripts
   - Configure connection pooling and optimization settings
 
-- [ ] **Task 1.2**: Implement NextAuth.js authentication system
+- [x] **Task 1.2**: Implement NextAuth.js authentication system
   - Configure custom provider for Anthropic API key authentication
   - Set up secure API key encryption and storage
   - Implement session management with database persistence
   - Create user registration and login flows
 
-- [ ] **Task 1.3**: Set up NextJS project structure
+- [x] **Task 1.3**: Set up NextJS project structure
   - Initialize NextJS 14 with App Router and TypeScript
-  - Configure TailwindCSS and HeadlessUI components
+  - Configure TailwindCSS and shadcn/ui components
   - Set up ESLint, Prettier, and development tooling
   - Implement error boundaries and basic error handling
 
 #### Core API Development
-- [ ] **Task 1.4**: Implement authentication API routes
+- [x] **Task 1.4**: Implement authentication API routes
   - Create login/logout endpoints with proper validation
   - Implement API key verification against Anthropic API
   - Set up middleware for protected routes
   - Add comprehensive error handling and security measures
 
-- [ ] **Task 1.5**: Build book management API endpoints
+- [x] **Task 1.5**: Build book management API endpoints
   - Implement full CRUD operations for books (GET, POST, PUT, DELETE /api/books)
   - Add book settings management endpoints
   - Implement user-specific book isolation and security

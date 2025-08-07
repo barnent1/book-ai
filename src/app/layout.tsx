@@ -7,6 +7,13 @@ const inter = Inter({ subsets: ['latin'] })
 export const metadata: Metadata = {
   title: 'BookAI - AI-Powered Book Creation',
   description: 'Create non-fiction books with AI assistance through research, outlining, and writing',
+  keywords: ['AI', 'book creation', 'writing', 'non-fiction', 'research', 'outline'],
+  authors: [{ name: 'BookAI Team' }],
+  openGraph: {
+    title: 'BookAI - AI-Powered Book Creation',
+    description: 'Create non-fiction books with AI assistance through research, outlining, and writing',
+    type: 'website',
+  },
 }
 
 export default function RootLayout({
@@ -15,8 +22,10 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
-      <body className={inter.className}>{children}</body>
+    <html lang="en" suppressHydrationWarning>
+      <body className={inter.className} suppressHydrationWarning>
+        {children}
+      </body>
     </html>
   )
 }

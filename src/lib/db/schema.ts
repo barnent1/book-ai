@@ -17,6 +17,8 @@ export const users = pgTable('users', {
   id: uuid('id').primaryKey().defaultRandom(),
   email: varchar('email', { length: 255 }).notNull().unique(),
   name: varchar('name', { length: 255 }),
+  emailVerified: timestamp('email_verified'),
+  image: varchar('image', { length: 255 }),
   anthropicApiKey: text('anthropic_api_key'), // Will be encrypted in app layer
   createdAt: timestamp('created_at').defaultNow(),
   updatedAt: timestamp('updated_at').defaultNow(),
@@ -92,14 +94,14 @@ export const outlines = pgTable('outlines', {
   createdAt: timestamp('created_at').defaultNow(),
   updatedAt: timestamp('updated_at').defaultNow(),
 }, (table) => ({
-  activeIdx: index('outlines_active').on(table.bookId, table.updatedAt).where({ isActive: true }),
+  activeIdx: index('outlines_active').on(table.bookId, table.updatedAt),
 }))
 
 // Outline items for granular management
 export const outlineItems = pgTable('outline_items', {
   id: uuid('id').primaryKey().defaultRandom(),
   outlineId: uuid('outline_id').references(() => outlines.id, { onDelete: 'cascade' }).notNull(),
-  parentId: uuid('parent_id').references(() => outlineItems.id, { onDelete: 'cascade' }),
+  parentId: uuid('parent_id'),
   title: varchar('title', { length: 500 }).notNull(),
   description: text('description'),
   itemType: varchar('item_type', { length: 50 }).notNull(), // chapter, section, subsection
@@ -154,7 +156,7 @@ export const conversations = pgTable('conversations', {
   createdAt: timestamp('created_at').defaultNow(),
 }, (table) => ({
   bookTypeIdx: index('conversations_book_type').on(table.bookId, table.contextType),
-  activeIdx: index('conversations_active').on(table.bookId, table.lastMessageAt).where({ totalTokens: 0 }),
+  activeIdx: index('conversations_active').on(table.bookId, table.lastMessageAt),
 }))
 
 // Individual messages in conversations
